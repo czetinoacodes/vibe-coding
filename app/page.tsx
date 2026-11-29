@@ -4,20 +4,29 @@ export default function Home() {
   return (
     <main>
       <section className="relative flex min-h-svh w-full flex-col overflow-hidden bg-crema">
-        {/* Fondo */}
+        {/* Fondo de respaldo: se ve mientras carga el video */}
+        <div className="absolute inset-0 opacity-40">
         <Image
           src="/hero.jpg"
-          alt="Modelo luciendo un collar de corazones dorados y un collar con dije de mariposa"
+          alt=""
           fill
           priority
           sizes="100vw"
           className="object-cover object-[72%_center] md:object-center"
         />
 
-        {/* Degradados para dar legibilidad al texto sin tapar la joyería */}
-        <div className="absolute inset-0 bg-gradient-to-t from-crema/95 via-crema/70 via-40% to-transparent md:hidden" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-crema/80 via-crema/40 via-45% to-transparent md:block" />
-
+        {/* Video de fondo, encima de la imagen */}
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-[72%_center] md:object-center"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
+</div>
         {/* Logo */}
         <header className="relative z-10 px-6 pt-8 md:px-12 md:pt-10 lg:px-20">
           <a
