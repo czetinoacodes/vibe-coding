@@ -1,32 +1,17 @@
 import Image from "next/image";
+import Coleccion from "@/components/Coleccion";
+import FondoVideo from "@/components/FondoVideo";
+import Footer from "@/components/Footer";
+import Funciones from "@/components/Funciones";
+import LlamadoFinal from "@/components/LlamadoFinal";
+import Testimonios from "@/components/Testimonios";
 
 export default function Home() {
   return (
     <main>
-      <section className="relative flex min-h-svh w-full flex-col overflow-hidden bg-crema">
-        {/* Fondo de respaldo: se ve mientras carga el video */}
-        <div className="absolute inset-0 opacity-40">
-        <Image
-          src="/hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_center] md:object-center"
-        />
+      <section className="relative flex min-h-svh w-full flex-col overflow-hidden bg-white">
+        <FondoVideo prioridad />
 
-        {/* Video de fondo, encima de la imagen */}
-        <video
-          className="absolute inset-0 h-full w-full object-cover object-[72%_center] md:object-center"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        >
-          <source src="/videos/hero.mp4" type="video/mp4" />
-        </video>
-</div>
         {/* Logo */}
         <header className="relative z-10 px-6 pt-8 md:px-12 md:pt-10 lg:px-20">
           <a
@@ -85,6 +70,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Coleccion />
+      <Funciones />
+      <Testimonios />
+      <LlamadoFinal />
+      <Footer />
     </main>
   );
 }
