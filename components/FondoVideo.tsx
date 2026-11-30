@@ -2,10 +2,15 @@ import Image from "next/image";
 
 type FondoVideoProps = {
   prioridad?: boolean;
+  /** Ruta del video dentro de public/ */
+  video?: string;
 };
 
 /** Imagen de respaldo + video de fondo, con transparencia sobre el blanco. */
-export default function FondoVideo({ prioridad = false }: FondoVideoProps) {
+export default function FondoVideo({
+  prioridad = false,
+  video = "/videos/hero.mp4",
+}: FondoVideoProps) {
   return (
     <div className="absolute inset-0 opacity-40" aria-hidden="true">
       <Image
@@ -23,7 +28,7 @@ export default function FondoVideo({ prioridad = false }: FondoVideoProps) {
         loop
         playsInline
       >
-        <source src="/videos/hero.mp4" type="video/mp4" />
+        <source src={video} type="video/mp4" />
       </video>
     </div>
   );

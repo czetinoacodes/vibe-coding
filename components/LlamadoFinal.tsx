@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 export default function LlamadoFinal() {
   return (
     <section className="relative flex min-h-[70svh] items-center justify-center overflow-hidden bg-white px-6 py-24 md:px-12">
-      <FondoVideo />
+      <FondoVideo video="/videos/funcion-3.mp4" />
 
       <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
         <h2 className="font-serif text-5xl uppercase leading-[1.05] tracking-wide text-tinta sm:text-6xl md:text-7xl">
